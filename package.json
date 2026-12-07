@@ -1,0 +1,28 @@
+{
+  "name": "bus-tracker-3d",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k \"npm:server\" \"npm:vite\"",
+    "server": "node server/api.js",
+    "vite": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "start": "node server/api.js",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser-scenarios.cjs && node tests/camera-check.cjs && node tests/camera-direction-browser.cjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "luxon": "^3.7.2",
+    "maplibre-gl": "^5.6.1",
+    "suncalc": "^1.9.0",
+    "three": "^0.178.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "concurrently": "^9.1.2",
+    "vite": "^6.2.0"
+  }
+}

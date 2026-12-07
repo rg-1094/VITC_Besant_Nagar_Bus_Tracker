@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {distance,bearing,validCoord,shortestAngle,Movement} from '../src/tracking/movement.js';
+test('coordinates are validated',()=>{assert.equal(validCoord(12,80),true);assert.equal(validCoord(NaN,80),false);assert.equal(validCoord(0,0),false);assert.equal(validCoord(86,80),false);});
+test('distance and bearings use geographical positions',()=>{assert.ok(distance({lat:0,lng:0},{lat:0,lng:.001})>110);assert.ok(Math.abs(bearing({lat:0,lng:0},{lat:0,lng:1})-90)<.001);assert.ok(Math.abs(bearing({lat:0,lng:0},{lat:1,lng:0}))<.001);assert.equal(shortestAngle(350,10),20);});
+test('movement interpolates and ignores stationary heading noise',()=>{const m=new Movement();m.update({lat:12,lng:80});m.update({lat:12.001,lng:80});m.tick(m.t0+2500);assert.ok(m.current.lat>12&&m.current.lat<12.001);m.tick(m.t0+5000);const before=m.heading;m.update({lat:12.001001,lng:80});m.tick(m.t0+5000);assert.ok(Math.abs(m.heading-before)<.001);});
+test('large GPS jumps start a new trail segment',()=>{const m=new Movement();m.update({lat:12,lng:80});assert.equal(m.update({lat:13,lng:80}).jump,true);});
